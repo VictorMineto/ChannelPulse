@@ -1,24 +1,25 @@
 # Commercial findings
 
-**1,435,706 valid retail receipt lines | $4,515,197.89 retailer-reported sales | 150,647,061 units**
+**1,019,033 in-scope retail receipt lines | $2,662,294.26 retailer-reported sales | 1,364,345 recorded quantities**
 
 ## Retail performance
 
-- Source lines: 1,469,307; exclusions: 33,601; unmatched product keys assigned Unknown: 3.
-- Pre-retailer-discount proxy: $5,292,320.11; retailer loyalty discount magnitude: $777,122.22. Neither is manufacturer gross or net sales.
-- Observed panel stores: 455; households: 2,468; baskets: 152,978.
+- Source lines: 1,469,307; invalid or out-of-period lines: 33,601; valid but out-of-scope lines: 416,673.
+- Scope: FROZEN GROCERY, GROCERY, MEAT-PCKGD, NUTRITION, PASTRY, SEAFOOD-PCKGD. Fuel and miscellaneous quantities are excluded; remaining recorded quantities are not standardized for weight or pack size.
+- Pre-retailer-discount proxy: $3,204,523.30; retailer loyalty discount magnitude: $542,229.04. Neither is manufacturer gross or net sales.
+- Observed panel stores: 413; households: 2,461; baskets: 122,651.
 
 ## Half-year growth bridge
 
 | Component | USD |
 |---|---:|
-| H1 Sales | 2,192,137.29 |
-| Volume | 312,765.66 |
-| Mix | -204,700.60 |
-| Realized Price | 22,858.25 |
-| H2 Sales | 2,323,060.60 |
+| H1 Sales | 1,298,463.96 |
+| Volume | 48,870.91 |
+| Mix | 10,806.66 |
+| Realized Price | 5,688.77 |
+| H2 Sales | 1,363,830.30 |
 
-H2 vs H1: +5.97%. This is not year-on-year growth. The bridge is an accounting identity, not a causal model.
+H2 vs H1: +5.03%. This is not year-on-year growth. The bridge is an accounting identity, not a causal model.
 
 ## European opportunity screen
 
@@ -43,4 +44,4 @@ Validate eligible account counts and confectionery assortment by market; evaluat
 
 ## Evidence boundaries
 
-Complete Journey is a US grocery retail panel. Eurostat SBS measures European enterprise activity across whole sectors. No customer-level linkage, currency conversion or aggregation between the sources is performed. No internal Ferrero data are used.
+Complete Journey is a US grocery retail panel; the financial and volume analysis is restricted to six grocery-oriented departments. Eurostat SBS measures European enterprise activity across whole sectors. No customer-level linkage, currency conversion or aggregation between the sources is performed. No internal Ferrero data are used.

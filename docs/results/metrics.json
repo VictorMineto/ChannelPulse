@@ -1,13 +1,13 @@
 {
   "retail": {
-    "lines": 1435706.0,
-    "baskets": 152978.0,
-    "households": 2468.0,
-    "stores": 455.0,
-    "units": 150647061.0,
-    "sales": 4515197.889996378,
-    "retail_discount": 777122.220000132,
-    "gross_proxy": 5292320.109994592
+    "lines": 1019033.0,
+    "baskets": 122651.0,
+    "households": 2461.0,
+    "stores": 413.0,
+    "units": 1364345.0,
+    "sales": 2662294.2599989134,
+    "retail_discount": 542229.0400000473,
+    "gross_proxy": 3204523.299997889
   },
   "quality": {
     "source_lines": 1469307,
@@ -15,14 +15,24 @@
     "excluded_lines": 33601,
     "unmatched_product_keys": 3,
     "retail_discount_negative_lines": 0,
-    "retail_discount_positive_lines": 723567
+    "retail_discount_positive_lines": 723567,
+    "out_of_scope_lines": 416673,
+    "analysis_lines": 1019033,
+    "analysis_departments": [
+      "FROZEN GROCERY",
+      "GROCERY",
+      "MEAT-PCKGD",
+      "NUTRITION",
+      "PASTRY",
+      "SEAFOOD-PCKGD"
+    ]
   },
   "pvm": {
-    "h1_sales": 2192137.2899999972,
-    "volume": 312765.65800973185,
-    "mix": -204700.59653298534,
-    "realized_price": 22858.248523251663,
-    "h2_sales": 2323060.599999996
+    "h1_sales": 1298463.959999999,
+    "volume": 48870.90597569787,
+    "mix": 10806.663049122782,
+    "realized_price": 5688.770975176282,
+    "h2_sales": 1363830.2999999956
   },
   "market": {
     "observations": 56,
