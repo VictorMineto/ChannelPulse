@@ -66,3 +66,11 @@ def opportunity(market, penetration=(.01,.03,.05), annual_sales_per_account=(500
         x[name+"_annual_sales_per_account_eur"]=r
         x[name+"_scenario_eur"]=x.enterprises*p*r
     return x.sort_values("base_scenario_eur",ascending=False,na_position="last").reset_index(drop=True)
+
+def balanced_bridge(db):
+    """Boundary sensitivity: equal 25-week windows, excluding weeks 1 and 52."""
+    frame=query(db,"""SELECT department,product_category,period,sum(quantity) AS units,
+        sum(sales_value) AS sales FROM sales_enriched WHERE week BETWEEN 2 AND 51
+        GROUP BY department,product_category,period""")
+    frame["category"]=frame.department+" / "+frame.product_category
+    return pvm(frame)

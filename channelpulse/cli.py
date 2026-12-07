@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from .sources import retail,market
 from .warehouse import prepare,build,grocery_scope,GROCERY_DEPARTMENTS
-from .analytics import retail_analysis,opportunity
+from .analytics import retail_analysis,opportunity,balanced_bridge
 from .visuals import render
 
 def default(value):
@@ -38,7 +38,7 @@ def main():
     for name,table in {"weekly":weekly,"categories":cats,"departments":dept,"market":observed,
                        "market_raw":raw,"opportunities":opp}.items():
         table.to_csv(args.output/f"{name}.csv",index=False)
-    payload={"retail":summary,"quality":quality,"pvm":bridge,
+    payload={"retail":summary,"quality":quality,"pvm":bridge,"pvm_boundary_sensitivity":balanced_bridge(db),
              "market":{"observations":len(observed),"countries":sorted(observed.country.unique().tolist()),
                        "sectors":sorted(observed.sector_code.unique().tolist()),"sized_cells":int(opp.base_scenario_eur.notna().sum())}}
     (args.output/"metrics.json").write_text(json.dumps(payload,indent=2,default=default,allow_nan=False))

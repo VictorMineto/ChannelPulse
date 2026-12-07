@@ -40,6 +40,12 @@ def workbook(out,weekly,dept,opp,bridge,payload):
         s.write(10,0,"H1 retail sales");s.write_number(10,1,bridge["h1_sales"],usd)
         s.write(11,0,"H2 retail sales");s.write_number(11,1,bridge["h2_sales"],usd)
         s.write(12,0,"H2 vs H1 growth");s.write_formula(12,1,"=IFERROR(B12/B11-1,0)",pct,bridge["h2_sales"]/bridge["h1_sales"]-1)
+        sensitivity=payload["pvm_boundary_sensitivity"]
+        s.write(14,0,"Weeks 2–26 sales");s.write_number(14,1,sensitivity["h1_sales"],usd)
+        s.write(15,0,"Weeks 27–51 sales");s.write_number(15,1,sensitivity["h2_sales"],usd)
+        s.write(16,0,"Boundary sensitivity growth")
+        s.write_formula(16,1,"=IFERROR(B16/B15-1,0)",pct,sensitivity["h2_sales"]/sensitivity["h1_sales"]-1)
+        s.merge_range("A19:B21","Week 1 has unusually low observed sales. Compare equal 25-week windows as a sensitivity check, not a seasonality adjustment.",note)
         chart=wb.add_chart({"type":"line"})
         chart.add_series({"name":"Retail sales","categories":["Weekly",5,0,4+len(weekly),0],"values":["Weekly",5,2,4+len(weekly),2],"line":{"color":"#007F86","width":2.25}})
         chart.set_title({"name":"Weekly retail sales (USD)"});chart.set_legend({"none":True});chart.set_y_axis({"num_format":'"$"#,##0',"major_gridlines":{"visible":True}})
@@ -55,6 +61,10 @@ def workbook(out,weekly,dept,opp,bridge,payload):
             s.write(i,0,label);s.write_number(i,1,bridge[key],usd)
         s.write(10,0,"Reconciliation residual")
         s.write_formula(10,1,"=SUM(B5:B8)-B9",usd,0)
+        s.write(12,0,"Boundary sensitivity (25 weeks each)",header)
+        for i,key in enumerate(["h1_sales","volume","mix","realized_price","h2_sales"],13):
+            s.write(i,0,key.replace("_"," ").title());s.write_number(i,1,payload["pvm_boundary_sensitivity"][key],usd)
+        s.write(19,0,"Reconciliation residual");s.write_formula(19,1,"=SUM(B14:B17)-B18",usd,0)
         s=base("Market scenarios","European market opportunity screening","Blue cells are assumptions, not observed values. Eurostat enterprise counts proxy possible accounts; not outlet counts or Ferrero TAM.",[13,42,18,22,19,21,21,21,23])
         for i,(name,p,spend) in enumerate([("Low",.01,500),("Base",.03,1000),("High",.05,1500)],4):
             s.write(i,0,name);s.write_number(i,1,p,inp_pct);s.write_number(i,2,spend,inp_eur)
@@ -113,7 +123,8 @@ def deck(out,payload,opp):
         text(s,x+.23,2.4,3.3,.4,label,15,False,gray);text(s,x+.23,2.91,3.3,.7,value,32,True,teal)
     text(s,.8,4.35,11.8,1.6,"Decision framework: identify sales drivers, compare channel-sector scale and growth, then size transparent account-capture scenarios. Retail sales and European market data are separate evidence layers.",23)
     s=slide("Retail performance over time","Six selected grocery-oriented departments, 52 study weeks");picture(s,"retail-trends.png")
-    s=slide("Isolate the drivers of growth","An exact price-volume-mix bridge, not a causal attribution");picture(s,"growth-bridge.png")
+    sensitivity=payload["pvm_boundary_sensitivity"]
+    s=slide("Isolate the drivers of growth",f"Raw H1/H2 bridge; equal-window sensitivity: {sensitivity['h2_sales']/sensitivity['h1_sales']-1:+.1%}");picture(s,"growth-bridge.png")
     s=slide("Understand category concentration","The selected grocery-oriented departments show category concentration");picture(s,"category-performance.png")
     s=slide("Benchmark European channel sectors","Observed turnover and enterprise counts provide external context");picture(s,"market-context.png")
     s=slide("Screen account-capture scenarios","Low / base / high assumptions; not a forecast or manufacturer TAM");picture(s,"market-opportunities.png")
@@ -122,7 +133,7 @@ def deck(out,payload,opp):
     top=ranked.iloc[0]
     for i,(h,detail) in enumerate([
         ("1  Validate the leading segment",f"{top.country} / {top.sector}: verify eligible accounts, ownership structure and product fit before estimating reachable distribution."),
-        ("2  Diagnose the retail growth bridge",f"H2 vs H1 retail sales change: {(b['h2_sales']/b['h1_sales']-1):+.1%}. Validate seasonality, promotion depth and within-category mix."),
+        ("2  Diagnose the retail growth bridge",f"Raw H2/H1: {(b['h2_sales']/b['h1_sales']-1):+.1%}; equal-window sensitivity: {(sensitivity['h2_sales']/sensitivity['h1_sales']-1):+.1%}. Validate coverage and seasonality."),
         ("3  Test route-to-market economics","Obtain distributor coverage, margin, cost-to-serve and outlet-level data. Compare direct and wholesale pilot economics."),
         ("4  Build a recurring reporting cadence","Monitor reconciled sales, units, discounts and distribution indicators. Separate observed results from assumptions.")]):
         y=2.05+i*1.12;text(s,.75,y,12,.35,h,19,True,teal);text(s,.75,y+.38,11.7,.64,detail,15,False,navy)
@@ -137,7 +148,9 @@ def findings(out,payload,opp):
        f"- Observed panel stores: {int(r['stores']):,}; households: {int(r['households']):,}; baskets: {int(r['baskets']):,}.",
        "", "## Half-year growth bridge","", "| Component | USD |","|---|---:|"]
     for k in ["h1_sales","volume","mix","realized_price","h2_sales"]:s.append(f"| {k.replace('_',' ').title()} | {b[k]:,.2f} |")
+    z=payload["pvm_boundary_sensitivity"]
     s += ["",f"H2 vs H1: {b['h2_sales']/b['h1_sales']-1:+.2%}. This is not year-on-year growth. The bridge is an accounting identity, not a causal model.",
+          f"Boundary sensitivity (weeks 2–26 vs 27–51): {z['h2_sales']/z['h1_sales']-1:+.2%}. Week 1 has unusually low observed sales; the raw half-year difference is sensitive to boundary coverage. This check is not a seasonality adjustment.",
           "", "## European opportunity screen","",f"{m['observations']} observed country-sector-year rows, {len(m['countries'])} countries and {m['sized_cells']} sized 2023 cells.",
           "", "| Country | Sector | Enterprises | Base scenario (EUR) |","|---|---|---:|---:|"]
     for row in opp.dropna(subset=["base_scenario_eur"]).head(8).itertuples():
