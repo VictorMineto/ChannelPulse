@@ -28,7 +28,7 @@ def prepare(tx, products):
     clean["pre_retail_discount_proxy"]=clean.sales_value+clean.retail_discount
     clean["period"]=np.where(clean.week<=26,"H1","H2")
     clean["week"]=clean.week.astype(int)
-    p[["department","product_category","brand"]]=p[["department","product_category","brand"]].fillna("Unknown").astype(str)
+    p[["department","product_category","brand"]]=p[["department","product_category","brand"]].astype("string").fillna("Unknown")
     absent=clean.loc[~clean.product_id.isin(p.product_id),"product_id"].unique()
     if len(absent):
         p=pd.concat([p,pd.DataFrame({"product_id":absent,"department":"Unknown","product_category":"Unknown","brand":"Unknown"})],ignore_index=True)

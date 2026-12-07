@@ -37,7 +37,9 @@ def test_warehouse(tmp_path):
     base={"household_id":"1","store_id":"1","basket_id":"1","product_id":"1","quantity":2,"sales_value":4,"retail_disc":-1,"coupon_disc":0,"coupon_match_disc":0,"week":1}
     tx=pd.DataFrame([base,base,{**base,"week":27,"product_id":"2"},{**base,"quantity":-1}])
     p=pd.DataFrame([{"product_id":"1","department":"Grocery","product_category":"Food","brand":"National"}])
+    p["brand"]=pd.Categorical([None],categories=["National"])
     fact,dim,q=prepare(tx,p)
+    assert dim.loc[dim.product_id=="1","brand"].iloc[0]=="Unknown"
     assert q["valid_lines"]==3 and q["excluded_lines"]==1
     assert q["unmatched_product_keys"]==1
     db=tmp_path/"test.duckdb"
