@@ -33,9 +33,9 @@ def workbook(out,weekly,dept,opp,bridge,payload):
                     if pd.isna(v):s.write_blank(i,j,None)
                     else:s.write(i,j,v,(formats or {}).get(j))
             s.freeze_panes(row+1,1)
-        s=base("Executive","ChannelPulse | Executive overview","Retail observations in USD. European market context and hypothetical account scenarios in EUR; these scopes must not be added.",[36,22,22,22,22,22,22,22])
+        s=base("Executive","ChannelPulse | Executive overview","Selected grocery-oriented retail departments in USD. European market context and hypothetical account scenarios in EUR; these scopes must not be added.",[36,22,22,22,22,22,22,22])
         r=payload["retail"]
-        for i,(label,v,fmt) in enumerate([("Retail sales",r["sales"],usd),("Pre-retailer-discount proxy",r["gross_proxy"],usd),("Units",r["units"],number),("Baskets",r["baskets"],number),("Active panel stores",r["stores"],number)],4):
+        for i,(label,v,fmt) in enumerate([("Retail sales",r["sales"],usd),("Pre-retailer-discount proxy",r["gross_proxy"],usd),("Recorded quantities",r["units"],number),("Baskets",r["baskets"],number),("Active panel stores",r["stores"],number)],4):
             s.write(i,0,label);s.write_number(i,1,float(v),fmt)
         s.write(10,0,"H1 retail sales");s.write_number(10,1,bridge["h1_sales"],usd)
         s.write(11,0,"H2 retail sales");s.write_number(11,1,bridge["h2_sales"],usd)
@@ -45,7 +45,7 @@ def workbook(out,weekly,dept,opp,bridge,payload):
         chart.set_title({"name":"Weekly retail sales (USD)"});chart.set_legend({"none":True});chart.set_y_axis({"num_format":'"$"#,##0',"major_gridlines":{"visible":True}})
         s.insert_chart("D5",chart,{"x_scale":1.25,"y_scale":1.25})
 
-        s=base("Weekly","Retail performance by study week","Source: Complete Journey. Positive-quantity receipt lines, weeks 1–52.",[13,14,20,20,20,20,17,17])
+        s=base("Weekly","Retail performance by study week","Source: Complete Journey. Six grocery-oriented departments, positive-quantity receipt lines, weeks 1–52.",[13,14,20,20,20,20,17,17])
         cols=["week","period","sales","units","retail_discount","gross_proxy","baskets","active_stores"]
         table(s,weekly[cols],["Week","Period","Retail sales USD","Units","Retail discount USD","Gross proxy USD","Baskets","Active stores"],{2:usd,3:number,4:usd,5:usd,6:number,7:number})
         s=base("Departments","Department performance","Retailer-reported sales by source department. H1/H2 are half-years, not year-on-year comparisons.",[35,14,22,20,22])
@@ -79,7 +79,8 @@ def workbook(out,weekly,dept,opp,bridge,payload):
             ("Market source","https://ec.europa.eu/eurostat/databrowser/product/page/SBS_OVW_ACT","EUR million"),
             ("Retail sales","Sum of source sales_value; not manufacturer net sales.","USD"),
             ("Gross proxy","Retail sales plus absolute retailer loyalty discounts; not manufacturer gross sales.","USD"),
-            ("Panel store reach","Selling panel stores / active panel stores in the same period; not market-wide distribution.","Ratio"),
+            ("Panel store reach","Selling panel stores / active in-scope panel stores in the same period; not market-wide distribution.","Ratio"),
+            ("Volume","Sum of recorded quantities within the six grocery-oriented departments. Not standardized physical volume.","Source quantity"),
             ("Scenario","Enterprise count × assumed account penetration × annual sales per captured account.","EUR"),
             ("Turnover growth","2023 nominal sector turnover / 2022 nominal turnover − 1.","Ratio"),
             ("Comparability","Do not combine US retailer sales with European sector turnover; sector turnover includes unrelated products.","")]
@@ -111,9 +112,9 @@ def deck(out,payload,opp):
         sh.fill.solid();sh.fill.fore_color.rgb=RGBColor.from_string("FFFFFF");sh.line.fill.background()
         text(s,x+.23,2.4,3.3,.4,label,15,False,gray);text(s,x+.23,2.91,3.3,.7,value,32,True,teal)
     text(s,.8,4.35,11.8,1.6,"Decision framework: identify sales drivers, compare channel-sector scale and growth, then size transparent account-capture scenarios. Retail sales and European market data are separate evidence layers.",23)
-    s=slide("Retail performance over time","Positive-quantity receipt lines, 52 study weeks");picture(s,"retail-trends.png")
+    s=slide("Retail performance over time","Six selected grocery-oriented departments, 52 study weeks");picture(s,"retail-trends.png")
     s=slide("Isolate the drivers of growth","An exact price-volume-mix bridge, not a causal attribution");picture(s,"growth-bridge.png")
-    s=slide("Understand category concentration","The largest departments explain where the retailer generates sales");picture(s,"category-performance.png")
+    s=slide("Understand category concentration","The selected grocery-oriented departments show category concentration");picture(s,"category-performance.png")
     s=slide("Benchmark European channel sectors","Observed turnover and enterprise counts provide external context");picture(s,"market-context.png")
     s=slide("Screen account-capture scenarios","Low / base / high assumptions; not a forecast or manufacturer TAM");picture(s,"market-opportunities.png")
     s=slide("From screening to commercial action","Recommended validation before investment decisions")
@@ -129,8 +130,9 @@ def deck(out,payload,opp):
 
 def findings(out,payload,opp):
     r=payload["retail"];q=payload["quality"];b=payload["pvm"];m=payload["market"]
-    s=["# Commercial findings","",f"**{int(r['lines']):,} valid retail receipt lines | ${r['sales']:,.2f} retailer-reported sales | {int(r['units']):,} units**","",
-       "## Retail performance","",f"- Source lines: {q['source_lines']:,}; exclusions: {q['excluded_lines']:,}; unmatched product keys assigned Unknown: {q['unmatched_product_keys']:,}.",
+    s=["# Commercial findings","",f"**{int(r['lines']):,} in-scope retail receipt lines | ${r['sales']:,.2f} retailer-reported sales | {int(r['units']):,} recorded quantities**","",
+       "## Retail performance","",f"- Source lines: {q['source_lines']:,}; invalid or out-of-period lines: {q['excluded_lines']:,}; valid but out-of-scope lines: {q['out_of_scope_lines']:,}.",
+       f"- Scope: {', '.join(q['analysis_departments'])}. Fuel and miscellaneous quantities are excluded; remaining recorded quantities are not standardized for weight or pack size.",
        f"- Pre-retailer-discount proxy: ${r['gross_proxy']:,.2f}; retailer loyalty discount magnitude: ${r['retail_discount']:,.2f}. Neither is manufacturer gross or net sales.",
        f"- Observed panel stores: {int(r['stores']):,}; households: {int(r['households']):,}; baskets: {int(r['baskets']):,}.",
        "", "## Half-year growth bridge","", "| Component | USD |","|---|---:|"]
@@ -142,5 +144,5 @@ def findings(out,payload,opp):
         s.append(f"| {row.country} | {row.sector} | {row.enterprises:,.0f} | {row.base_scenario_eur:,.0f} |")
     s += ["","Base scenario = 3% of enterprises × €1,000 annual sales per captured account. Low: 1% × €500; high: 5% × €1,500. These are assumptions, not predicted revenue. Enterprise counts are not outlets, and sector turnover is not confectionery TAM.","",
           "## Recommended actions","","Validate eligible account counts and confectionery assortment by market; evaluate route-to-market economics with actual cost-to-serve and margin data; establish pilot measurement before scaling.","",
-          "## Evidence boundaries","","Complete Journey is a US grocery retail panel. Eurostat SBS measures European enterprise activity across whole sectors. No customer-level linkage, currency conversion or aggregation between the sources is performed. No internal Ferrero data are used."]
+          "## Evidence boundaries","","Complete Journey is a US grocery retail panel; the financial and volume analysis is restricted to six grocery-oriented departments. Eurostat SBS measures European enterprise activity across whole sectors. No customer-level linkage, currency conversion or aggregation between the sources is performed. No internal Ferrero data are used."]
     (Path(out)/"FINDINGS.md").write_text("\n".join(s)+"\n",encoding="utf-8")

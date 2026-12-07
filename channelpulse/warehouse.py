@@ -55,3 +55,15 @@ def build(database, fact, products, market):
 def query(database, sql):
     with duckdb.connect(str(database), read_only=True) as conn:
         return conn.execute(sql).df()
+
+# Keep the volume bridge within grocery-oriented departments. Fuel and miscellaneous
+# have incompatible source quantity scales. Recorded quantities still mix package sizes;
+# they are not kilograms or standardized consumer units.
+GROCERY_DEPARTMENTS = {"GROCERY","FROZEN GROCERY","NUTRITION","PASTRY","MEAT-PCKGD","SEAFOOD-PCKGD"}
+
+def grocery_scope(fact, products):
+    keys=products.loc[products.department.str.upper().isin(GROCERY_DEPARTMENTS),"product_id"]
+    scoped=fact.loc[fact.product_id.isin(keys)].copy()
+    if scoped.empty:
+        raise ValueError("No grocery-oriented transactions")
+    return scoped

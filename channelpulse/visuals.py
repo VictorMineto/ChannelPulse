@@ -33,14 +33,14 @@ def save(fig,out,name,footer):
     plt.close(fig)
 
 def render(weekly,dept,bridge,opportunities,out):
-    fig,ax=setup("Retail performance across 52 weeks","Observed retailer sales in USD; separate from European market statistics.")
+    fig,ax=setup("Grocery-oriented retail performance across 52 weeks","Observed retailer sales in USD; separate from European market statistics.")
     ax.plot(weekly.week,weekly.sales/1000,color=TEAL,lw=2.4)
     ax.fill_between(weekly.week,weekly.sales/1000,alpha=.12,color=TEAL)
     ax.axvline(26.5,ls="--",color=GRAY,lw=1)
     ax.text(13,.95,"H1",transform=ax.get_xaxis_transform(),ha="center",color=GRAY)
     ax.text(40,.95,"H2",transform=ax.get_xaxis_transform(),ha="center",color=GRAY)
     ax.set(xlabel="Study week",ylabel="Retail sales (USD thousands)")
-    save(fig,out,"retail-trends.png","Source: 84.51° Complete Journey; valid positive-quantity receipt lines, weeks 1–52.")
+    save(fig,out,"retail-trends.png","Source: 84.51° Complete Journey; six selected grocery-oriented departments, weeks 1–52.")
 
     fig,ax=setup("What drove the change in sales?","Exact sequential price-volume-mix bridge from H1 to H2.")
     vals=np.array([bridge[k] for k in ["h1_sales","volume","mix","realized_price","h2_sales"]])/1e6
@@ -64,7 +64,7 @@ def render(weekly,dept,bridge,opportunities,out):
 
     top=dept.groupby("department").sales.sum().nlargest(8).index
     d=dept[dept.department.isin(top)].pivot(index="department",columns="period",values="sales").fillna(0).reindex(top[::-1])
-    fig,ax=setup("Category contribution to retail performance","Eight largest departments by observed full-period retail sales.",(11,6.3))
+    fig,ax=setup("Category contribution to retail performance","Six grocery-oriented departments, selected to exclude incompatible fuel quantities.",(11,6.3))
     fig.subplots_adjust(left=.28,top=.75)
     y=np.arange(len(d))
     ax.barh(y-.17,d.get("H1",0)/1000,height=.3,color="#91A9BC",label="H1")
@@ -73,7 +73,7 @@ def render(weekly,dept,bridge,opportunities,out):
     ax.set_xlabel("Retail sales (USD thousands)")
     ax.grid(axis="x",alpha=.2);ax.grid(axis="y",visible=False)
     ax.legend(frameon=False,loc="lower right")
-    save(fig,out,"category-performance.png","Departments are source classifications; they are not Ferrero product categories.")
+    save(fig,out,"category-performance.png","Source quantity is not standardized for package size; departments are not Ferrero categories.")
 
     o=opportunities.dropna(subset=["base_scenario_eur"]).head(10).iloc[::-1]
     fig,ax=setup("Screening potential distribution opportunities","Illustrative annual revenue scenarios based on 2023 enterprise counts.",(12,6.5))

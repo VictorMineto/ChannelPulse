@@ -54,3 +54,9 @@ def test_duplicate_product_fails():
     from channelpulse.warehouse import TX
     with pytest.raises(ValueError,match="unique"):
         prepare(pd.DataFrame(columns=TX),p)
+
+def test_scope_excludes_fuel_quantities():
+    from channelpulse.warehouse import grocery_scope
+    fact=pd.DataFrame({"product_id":["1","2"],"quantity":[2,100000]})
+    products=pd.DataFrame({"product_id":["1","2"],"department":["GROCERY","FUEL"]})
+    assert grocery_scope(fact,products).quantity.sum()==2

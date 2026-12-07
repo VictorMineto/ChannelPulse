@@ -32,7 +32,10 @@ jobs:
           from pathlib import Path
           o=Path("output")
           m=json.loads((o/"metrics.json").read_text())
-          assert m["retail"]["lines"]>1000000
+          assert m["quality"]["source_lines"]>1000000
+          assert m["retail"]["lines"]>100000
+          assert m["quality"]["analysis_lines"]==m["retail"]["lines"]
+          assert m["quality"]["source_lines"]==m["quality"]["excluded_lines"]+m["quality"]["out_of_scope_lines"]+m["quality"]["analysis_lines"]
           assert m["market"]["sized_cells"]>=10
           for name in ["Commercial_Report.xlsx","Management_Briefing.pptx"]:
               with zipfile.ZipFile(o/name) as z:

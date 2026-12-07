@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 from .sources import retail,market
-from .warehouse import prepare,build
+from .warehouse import prepare,build,grocery_scope,GROCERY_DEPARTMENTS
 from .analytics import retail_analysis,opportunity
 from .visuals import render
 
@@ -23,6 +23,10 @@ def main():
     tx,products,retail_prov=retail(args.data)
     observed,raw,market_prov=market(args.data)
     fact,dim,quality=prepare(tx,products)
+    fact=grocery_scope(fact,dim)
+    quality['out_of_scope_lines']=quality['valid_lines']-len(fact)
+    quality['analysis_lines']=len(fact)
+    quality['analysis_departments']=sorted(GROCERY_DEPARTMENTS)
     if len(observed)==0 or not {"I56","I55","G4711","G463"}.issubset(set(observed.sector_code)):
         raise ValueError(f"Incomplete market sector coverage: {sorted(observed.sector_code.unique())}")
     db=args.data/"channelpulse.duckdb"
