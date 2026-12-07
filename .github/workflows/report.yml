@@ -1,0 +1,55 @@
+name: Public-data commercial study
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'channelpulse/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - '.github/workflows/report.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: channelpulse-report
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: channelpulse
+      - name: Validate report bundle
+        run: |
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          o=Path("output")
+          m=json.loads((o/"metrics.json").read_text())
+          assert m["retail"]["lines"]>1000000
+          assert m["market"]["sized_cells"]>=10
+          for name in ["Commercial_Report.xlsx","Management_Briefing.pptx"]:
+              with zipfile.ZipFile(o/name) as z:
+                  assert z.testzip() is None
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channelpulse-commercial-study
+          path: output/
+      - name: Publish measured results
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/results
+          cp output/* docs/results/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/results
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish commercial study and management deliverables"
+          git push origin HEAD:main

@@ -1,0 +1,24 @@
+// Create these measures in the imported Weekly table.
+// Source values are retailer sales, not manufacturer sales.
+Retail Sales USD = SUM(Weekly[sales])
+Units = SUM(Weekly[units])
+Retail Discount USD = SUM(Weekly[retail_discount])
+Pre-Discount Proxy USD = SUM(Weekly[gross_proxy])
+Retail Discount Rate = DIVIDE([Retail Discount USD], [Pre-Discount Proxy USD])
+Realized Revenue per Unit = DIVIDE([Retail Sales USD], [Units])
+H1 Sales = CALCULATE([Retail Sales USD], REMOVEFILTERS(Weekly[period], Weekly[week]), Weekly[period] = "H1")
+H2 Sales = CALCULATE([Retail Sales USD], REMOVEFILTERS(Weekly[period], Weekly[week]), Weekly[period] = "H2")
+Half-Year Growth = DIVIDE([H2 Sales] - [H1 Sales], [H1 Sales])
+
+// Create in Departments; do not sum these measures with Weekly.
+Department Sales USD = SUM(Departments[sales])
+Department Units = SUM(Departments[units])
+
+// Create in Opportunities (2023 grain, one row per country and sector).
+Observed Enterprises = SUM(Opportunities[enterprises])
+Base Account Scenario EUR = SUM(Opportunities[base_scenario_eur])
+// Use country/sector row context for growth. Never average growth rates.
+Sector Turnover EUR M = SUM(Opportunities[turnover_eur_m])
+Comparable Turnover Growth =
+VAR Comparable = FILTER(Opportunities, NOT ISBLANK(Opportunities[prior_turnover_eur_m]) && NOT ISBLANK(Opportunities[turnover_eur_m]))
+RETURN DIVIDE(SUMX(Comparable, Opportunities[turnover_eur_m]) - SUMX(Comparable, Opportunities[prior_turnover_eur_m]), SUMX(Comparable, Opportunities[prior_turnover_eur_m]))
