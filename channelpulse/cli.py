@@ -24,7 +24,7 @@ def main():
     observed,raw,market_prov=market(args.data)
     fact,dim,quality=prepare(tx,products)
     if len(observed)==0 or not {"I56","I55","G4711","G463"}.issubset(set(observed.sector_code)):
-        raise ValueError("Incomplete market sector coverage")
+        raise ValueError(f"Incomplete market sector coverage: {sorted(observed.sector_code.unique())}")
     db=args.data/"channelpulse.duckdb"
     build(db,fact,dim,observed)
     summary,weekly,cats,dept,bridge=retail_analysis(db)

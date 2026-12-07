@@ -97,4 +97,4 @@ def render(weekly,dept,bridge,opportunities,out):
         ax.annotate(r.country+" "+r.sector_code,(r.turnover_eur_m/1000,100*r.turnover_growth),fontsize=8,xytext=(4,4),textcoords="offset points")
     ax.axhline(0,color=GRAY,lw=.8);ax.set(xlabel="Sector net turnover (EUR billions)",ylabel="Nominal growth (%)")
     ax.legend(frameon=False,ncol=4,fontsize=9,loc="best")
-    save(fig,out,"market-context.png","Eurostat sbs_sc_ovw; sector turnover includes non-confectionery activity and is not brand addressable market.")
+    save(fig,out,"market-context.png","Eurostat sbs_ovw_act; sector turnover includes non-confectionery activity and is not brand addressable market.")

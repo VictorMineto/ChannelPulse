@@ -11,7 +11,7 @@ from urllib3.util.retry import Retry
 
 REVISION = "5b5d06192b9856edd04e4d405787af2f2e4a1fef"
 ROOT = f"https://raw.githubusercontent.com/bradleyboehmke/completejourney/{REVISION}/data/"
-EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw"
+EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act"
 COUNTRIES = ["FR","DE","IT","ES","NL","BE","LU"]
 SECTORS = {"I56":"Food and beverage service", "I55":"Accommodation",
            "G4711":"Food-oriented non-specialised retail", "G463":"Food, beverage and tobacco wholesale"}
@@ -68,7 +68,7 @@ def decode_jsonstat(payload):
 
 def market(root):
     root=Path(root)
-    params=[("lang","EN"),("freq","A"),("size_emp","TOTAL")]
+    params=[("lang","EN"),("freq","A")]
     params += [("indic_sbs",i) for i in ["NETTUR_MEUR","ENT_NR"]]
     params += [("nace_r2",i) for i in SECTORS]
     params += [("geo",i) for i in COUNTRIES]

@@ -76,7 +76,7 @@ def workbook(out,weekly,dept,opp,bridge,payload):
         s=base("Definitions","Source and KPI dictionary","All commercial results must be interpreted within their data scope.",[32,95,24,24])
         entries=[
             ("Retail source","https://github.com/bradleyboehmke/completejourney","USD"),
-            ("Market source","https://ec.europa.eu/eurostat/databrowser/product/page/SBS_SC_OVW","EUR million"),
+            ("Market source","https://ec.europa.eu/eurostat/databrowser/product/page/SBS_OVW_ACT","EUR million"),
             ("Retail sales","Sum of source sales_value; not manufacturer net sales.","USD"),
             ("Gross proxy","Retail sales plus absolute retailer loyalty discounts; not manufacturer gross sales.","USD"),
             ("Panel store reach","Selling panel stores / active panel stores in the same period; not market-wide distribution.","Ratio"),

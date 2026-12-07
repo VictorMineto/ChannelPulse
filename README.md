@@ -50,4 +50,4 @@ channelpulse
 
 Raw downloads and local DuckDB database remain in `data/`; generated outputs in `output/`. The retail source is pinned to a Git revision and both downloads are hashed for provenance. Eurostat is revised periodically.
 
-Sources: [Complete Journey](https://bradleyboehmke.github.io/completejourney/reference/get_transactions.html), [Eurostat SBS](https://ec.europa.eu/eurostat/databrowser/product/page/SBS_SC_OVW). This independent case study was developed with AI assistance.
+Sources: [Complete Journey](https://bradleyboehmke.github.io/completejourney/reference/get_transactions.html), [Eurostat SBS](https://ec.europa.eu/eurostat/databrowser/product/page/SBS_OVW_ACT). This independent case study was developed with AI assistance.
