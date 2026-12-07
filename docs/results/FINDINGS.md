@@ -20,6 +20,7 @@
 | H2 Sales | 1,363,830.30 |
 
 H2 vs H1: +5.03%. This is not year-on-year growth. The bridge is an accounting identity, not a causal model.
+Boundary sensitivity (weeks 2–26 vs 27–51): +0.59%. Week 1 has unusually low observed sales; the raw half-year difference is sensitive to boundary coverage. This check is not a seasonality adjustment.
 
 ## European opportunity screen
 

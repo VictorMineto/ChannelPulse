@@ -5,9 +5,9 @@
     "households": 2461.0,
     "stores": 413.0,
     "units": 1364345.0,
-    "sales": 2662294.2599989134,
-    "retail_discount": 542229.0400000473,
-    "gross_proxy": 3204523.299997889
+    "sales": 2662294.259998923,
+    "retail_discount": 542229.040000052,
+    "gross_proxy": 3204523.2999978825
   },
   "quality": {
     "source_lines": 1469307,
@@ -31,8 +31,15 @@
     "h1_sales": 1298463.959999999,
     "volume": 48870.90597569787,
     "mix": 10806.663049122782,
-    "realized_price": 5688.770975176282,
+    "realized_price": 5688.77097517624,
     "h2_sales": 1363830.2999999956
+  },
+  "pvm_boundary_sensitivity": {
+    "h1_sales": 1291659.149999999,
+    "volume": -4938.444020146832,
+    "mix": 8938.74140452194,
+    "realized_price": 3573.5926156225755,
+    "h2_sales": 1299233.0399999965
   },
   "market": {
     "observations": 56,
