@@ -1,0 +1,46 @@
+{
+  "retail": {
+    "lines": 1435706.0,
+    "baskets": 152978.0,
+    "households": 2468.0,
+    "stores": 455.0,
+    "units": 150647061.0,
+    "sales": 4515197.889996378,
+    "retail_discount": 777122.220000132,
+    "gross_proxy": 5292320.109994592
+  },
+  "quality": {
+    "source_lines": 1469307,
+    "valid_lines": 1435706,
+    "excluded_lines": 33601,
+    "unmatched_product_keys": 3,
+    "retail_discount_negative_lines": 0,
+    "retail_discount_positive_lines": 723567
+  },
+  "pvm": {
+    "h1_sales": 2192137.2899999972,
+    "volume": 312765.65800973185,
+    "mix": -204700.59653298534,
+    "realized_price": 22858.248523251663,
+    "h2_sales": 2323060.599999996
+  },
+  "market": {
+    "observations": 56,
+    "countries": [
+      "BE",
+      "DE",
+      "ES",
+      "FR",
+      "IT",
+      "LU",
+      "NL"
+    ],
+    "sectors": [
+      "G463",
+      "G4711",
+      "I55",
+      "I56"
+    ],
+    "sized_cells": 28
+  }
+}

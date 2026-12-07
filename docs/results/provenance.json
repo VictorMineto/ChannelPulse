@@ -1,0 +1,22 @@
+{
+  "retail": {
+    "revision": "5b5d06192b9856edd04e4d405787af2f2e4a1fef",
+    "files": {
+      "transactions.rds": {
+        "url": "https://raw.githubusercontent.com/bradleyboehmke/completejourney/5b5d06192b9856edd04e4d405787af2f2e4a1fef/data/transactions.rds",
+        "sha256": "1fa0700033f1e5d9bb6b09e2be063d8d68474d346e95c50f2833e09d083e0007",
+        "bytes": 12775661
+      },
+      "products.rda": {
+        "url": "https://raw.githubusercontent.com/bradleyboehmke/completejourney/5b5d06192b9856edd04e4d405787af2f2e4a1fef/data/products.rda",
+        "sha256": "a80c6df33623b4af296ae9f317a6647e369db7e8ce7e7baed0e1bf44b9d979e5",
+        "bytes": 869019
+      }
+    }
+  },
+  "market": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?lang=EN&freq=A&indic_sbs=NETTUR_MEUR&indic_sbs=ENT_NR&nace_r2=I56&nace_r2=I55&nace_r2=G4711&nace_r2=G463&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=LU&time=2022&time=2023",
+    "sha256": "e6d8feb626688c810aaea749d49fb1e460e54695a7b6ba38648156719cbae812",
+    "bytes": 4522
+  }
+}

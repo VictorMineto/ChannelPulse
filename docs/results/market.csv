@@ -1,0 +1,57 @@
+country,sector_code,year,enterprises,turnover_eur_m,sector
+BE,G463,2022,5893.0,61834.57,"Food, beverage and tobacco wholesale"
+BE,G463,2023,6221.0,64840.07,"Food, beverage and tobacco wholesale"
+BE,G4711,2022,8394.0,40492.59,Food-oriented non-specialised retail
+BE,G4711,2023,9031.0,41026.58,Food-oriented non-specialised retail
+BE,I55,2022,4805.0,3281.95,Accommodation
+BE,I55,2023,5727.0,4053.91,Accommodation
+BE,I56,2022,46815.0,15862.11,Food and beverage service
+BE,I56,2023,51396.0,18167.52,Food and beverage service
+DE,G463,2022,12797.0,257416.21,"Food, beverage and tobacco wholesale"
+DE,G463,2023,13142.0,276699.85,"Food, beverage and tobacco wholesale"
+DE,G4711,2022,22324.0,248779.21,Food-oriented non-specialised retail
+DE,G4711,2023,25837.0,271773.13,Food-oriented non-specialised retail
+DE,I55,2022,46586.0,36636.69,Accommodation
+DE,I55,2023,46775.0,41245.75,Accommodation
+DE,I56,2022,182086.0,75461.68,Food and beverage service
+DE,I56,2023,185065.0,85925.74,Food and beverage service
+ES,G463,2022,39251.0,148123.04,"Food, beverage and tobacco wholesale"
+ES,G463,2023,38353.0,160990.67,"Food, beverage and tobacco wholesale"
+ES,G4711,2022,36657.0,94487.83,Food-oriented non-specialised retail
+ES,G4711,2023,35443.0,103456.54,Food-oriented non-specialised retail
+ES,I55,2022,31224.0,31177.13,Accommodation
+ES,I55,2023,32203.0,36478.52,Accommodation
+ES,I56,2022,265125.0,61241.05,Food and beverage service
+ES,I56,2023,262987.0,67964.18,Food and beverage service
+FR,G463,2022,20780.0,133190.2,"Food, beverage and tobacco wholesale"
+FR,G463,2023,21042.0,141731.59,"Food, beverage and tobacco wholesale"
+FR,G4711,2022,33717.0,258809.44,Food-oriented non-specialised retail
+FR,G4711,2023,33745.0,275565.69,Food-oriented non-specialised retail
+FR,I55,2022,62131.0,33976.26,Accommodation
+FR,I55,2023,62002.0,38185.85,Accommodation
+FR,I56,2022,226803.0,87750.66,Food and beverage service
+FR,I56,2023,233453.0,97504.77,Food and beverage service
+IT,G463,2022,39071.0,129140.45,"Food, beverage and tobacco wholesale"
+IT,G463,2023,38396.0,134559.56,"Food, beverage and tobacco wholesale"
+IT,G4711,2022,27930.0,124957.92,Food-oriented non-specialised retail
+IT,G4711,2023,27128.0,133030.53,Food-oriented non-specialised retail
+IT,I55,2022,57363.0,31215.82,Accommodation
+IT,I55,2023,60113.0,36633.07,Accommodation
+IT,I56,2022,271744.0,69719.42,Food and beverage service
+IT,I56,2023,269338.0,80174.2,Food and beverage service
+LU,G463,2022,462.0,14732.8,"Food, beverage and tobacco wholesale"
+LU,G463,2023,434.0,17028.72,"Food, beverage and tobacco wholesale"
+LU,G4711,2022,259.0,3423.07,Food-oriented non-specialised retail
+LU,G4711,2023,248.0,3636.72,Food-oriented non-specialised retail
+LU,I55,2022,264.0,400.87,Accommodation
+LU,I55,2023,263.0,438.95,Accommodation
+LU,I56,2022,2500.0,1730.18,Food and beverage service
+LU,I56,2023,2494.0,1928.44,Food and beverage service
+NL,G463,2022,11953.0,114859.1,"Food, beverage and tobacco wholesale"
+NL,G463,2023,11677.0,115683.45,"Food, beverage and tobacco wholesale"
+NL,G4711,2022,3409.0,43572.27,Food-oriented non-specialised retail
+NL,G4711,2023,3332.0,47566.3,Food-oriented non-specialised retail
+NL,I55,2022,11511.0,10636.1,Accommodation
+NL,I55,2023,11724.0,12389.38,Accommodation
+NL,I56,2022,66363.0,23899.44,Food and beverage service
+NL,I56,2023,70505.0,26985.51,Food and beverage service
