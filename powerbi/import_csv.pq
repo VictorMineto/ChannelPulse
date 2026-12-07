@@ -4,7 +4,7 @@
 // Apply column data types explicitly after loading each query.
 (file as text) as table =>
 let
-    Path = ResultsFolder & (if Text.EndsWith(ResultsFolder, "/") or Text.EndsWith(ResultsFolder, "\\") then "" else "/") & file,
+    Path = ResultsFolder & (if Text.EndsWith(ResultsFolder, "/") or Text.EndsWith(ResultsFolder, "\") then "" else "/") & file,
     Source = Csv.Document(File.Contents(Path), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
 in
